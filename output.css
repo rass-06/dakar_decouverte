@@ -10,11 +10,12 @@
       "Courier New", monospace;
     --color-yellow-600: oklch(68.1% 0.162 75.834);
     --color-yellow-700: oklch(55.4% 0.135 66.442);
-    --color-sky-500: oklch(68.5% 0.169 237.323);
-    --color-sky-600: oklch(58.8% 0.158 241.966);
     --color-white: #fff;
     --spacing: 0.25rem;
     --font-weight-bold: 700;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
     --blur-sm: 8px;
     --blur-2xl: 40px;
     --blur-3xl: 64px;
@@ -174,20 +175,17 @@
   .absolute {
     position: absolute;
   }
-  .relative {
-    position: relative;
-  }
   .inset-0 {
     inset: 0px;
   }
   .-z-10 {
     z-index: calc(10 * -1);
   }
+  .flex {
+    display: flex;
+  }
   .table {
     display: table;
-  }
-  .min-h-screen {
-    min-height: 100vh;
   }
   .border-collapse {
     border-collapse: collapse;
@@ -201,11 +199,42 @@
   .resize {
     resize: both;
   }
-  .overflow-hidden {
-    overflow: hidden;
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .justify-around {
+    justify-content: space-around;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
   }
   .rounded {
     border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-l {
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
   }
   .border {
     border-style: var(--tw-border-style);
@@ -214,83 +243,8 @@
   .bg-yellow-700 {
     background-color: var(--color-yellow-700);
   }
-  .bg-\[url\(\'\'\)\] {
-    background-image: url('');
-  }
-  .bg-\[url\(\'\.\'\)\] {
-    background-image: url('.');
-  }
-  .bg-\[url\(\'\.\/m\'\)\] {
-    background-image: url('./m');
-  }
-  .bg-\[url\(\'\.\/media\'\)\] {
-    background-image: url('./media');
-  }
-  .bg-\[url\(\'\.\/media\/\'\)\] {
-    background-image: url('./media/');
-  }
-  .bg-\[url\(\'\.\/media\/d\'\)\] {
-    background-image: url('./media/d');
-  }
-  .bg-\[url\(\'\.\/media\/da\'\)\] {
-    background-image: url('./media/da');
-  }
-  .bg-\[url\(\'\.\/media\/dak\'\)\] {
-    background-image: url('./media/dak');
-  }
-  .bg-\[url\(\'\.\/media\/daka\'\)\] {
-    background-image: url('./media/daka');
-  }
-  .bg-\[url\(\'\.\/media\/dakar-background\.j\'\)\] {
-    background-image: url('./media/dakar-background.j');
-  }
-  .bg-\[url\(\'\.\/media\/dakar-background\.jp\'\)\] {
-    background-image: url('./media/dakar-background.jp');
-  }
-  .bg-\[url\(\'\.\/media\/dakar-background\.jpg\'\)\] {
-    background-image: url('./media/dakar-background.jpg');
-  }
-  .bg-\[url\(\'\.\/mo\'\)\] {
-    background-image: url('./mo');
-  }
-  .bg-\[url\(\'\.\/mon\'\)\] {
-    background-image: url('./mon');
-  }
-  .bg-\[url\(\'\.\/monu\'\)\] {
-    background-image: url('./monu');
-  }
-  .bg-\[url\(\'\.\/monum\'\)\] {
-    background-image: url('./monum');
-  }
-  .bg-\[url\(\'\.\/monume\'\)\] {
-    background-image: url('./monume');
-  }
-  .bg-\[url\(\'\.\/monumen\'\)\] {
-    background-image: url('./monumen');
-  }
-  .bg-\[url\(\'\.\/monument\'\)\] {
-    background-image: url('./monument');
-  }
-  .bg-\[url\(\'\.\/monument\.\'\)\] {
-    background-image: url('./monument.');
-  }
-  .bg-\[url\(\'\.\/monument\.j\'\)\] {
-    background-image: url('./monument.j');
-  }
-  .bg-\[url\(\'\.\/monument\.jp\'\)\] {
-    background-image: url('./monument.jp');
-  }
-  .bg-\[url\(\'\.\/monument\.jpg\'\)\] {
-    background-image: url('./monument.jpg');
-  }
   .bg-\[url\(\'b0e5a4031ba6ffb1fa0ac1745c989c8e\.jpg\'\)\] {
     background-image: url('b0e5a4031ba6ffb1fa0ac1745c989c8e.jpg');
-  }
-  .bg-\[url\(\'c\:\\\\dakar_decouverte\\\\b0e5a4031ba6ffb1fa0ac1745c989c8e\.jpg\'\)\] {
-    background-image: url('c:\\dakar_decouverte\\b0e5a4031ba6ffb1fa0ac1745c989c8e.jpg');
-  }
-  .bg-\[url\(\'c\:\\dakar_decouverte\\b0e5a4031ba6ffb1fa0ac1745c989c8e\.jpg\'\)\] {
-    background-image: url('c:\dakar_decouverte\b0e5a4031ba6ffb1fa0ac1745c989c8e.jpg');
   }
   .bg-cover {
     background-size: cover;
@@ -298,8 +252,20 @@
   .bg-center {
     background-position: center;
   }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
   .px-10 {
     padding-inline: calc(var(--spacing) * 10);
+  }
+  .px-30 {
+    padding-inline: calc(var(--spacing) * 30);
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
@@ -318,42 +284,12 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
-  .blur {
-    --tw-blur: blur(8px);
-    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
-  .blur-2xl {
-    --tw-blur: blur(var(--blur-2xl));
-    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
-  .blur-3xl {
-    --tw-blur: blur(var(--blur-3xl));
-    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
-  .blur-none {
-    --tw-blur:  ;
-    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
   .blur-sm {
     --tw-blur: blur(var(--blur-sm));
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
-  .backdrop-blur {
-    --tw-backdrop-blur: blur(8px);
-    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-  }
-  .backdrop-blur-3xl {
-    --tw-backdrop-blur: blur(var(--blur-3xl));
-    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-  }
-  .backdrop-filter {
-    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
   @media (hover: hover) {
     .hover\:bg-yellow-600:hover {
@@ -443,42 +379,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-backdrop-blur {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-brightness {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-contrast {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-grayscale {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-hue-rotate {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-invert {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-opacity {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-saturate {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-sepia {
-  syntax: "*";
-  inherits: false;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -501,15 +401,6 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
-      --tw-backdrop-blur: initial;
-      --tw-backdrop-brightness: initial;
-      --tw-backdrop-contrast: initial;
-      --tw-backdrop-grayscale: initial;
-      --tw-backdrop-hue-rotate: initial;
-      --tw-backdrop-invert: initial;
-      --tw-backdrop-opacity: initial;
-      --tw-backdrop-saturate: initial;
-      --tw-backdrop-sepia: initial;
     }
   }
 }
