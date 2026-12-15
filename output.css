@@ -241,6 +241,9 @@
   .grid {
     display: grid;
   }
+  .inline-block {
+    display: inline-block;
+  }
   .table {
     display: table;
   }
@@ -473,6 +476,13 @@
     .hover\:bg-yellow-600:hover {
       background-color: var(--color-yellow-600);
     }
+  }
+  .focus\:outline-2:focus {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  .focus\:outline-yellow-700:focus {
+    outline-color: var(--color-yellow-700);
   }
   @media (width >= 40rem) {
     .sm\:w-72 {
