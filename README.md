@@ -12,4 +12,4 @@
 
 ## Liste des lieux
 
-![Liste des lieux]()
+
