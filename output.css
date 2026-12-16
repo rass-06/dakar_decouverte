@@ -216,6 +216,9 @@
   .-z-10 {
     z-index: calc(10 * -1);
   }
+  .m-2 {
+    margin: calc(var(--spacing) * 2);
+  }
   .mx-4 {
     margin-inline: calc(var(--spacing) * 4);
   }
