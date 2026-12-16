@@ -12,4 +12,6 @@
 
 ## Liste des lieux
 
+![Page d'accueil](lieux.png)
+
 
