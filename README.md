@@ -38,4 +38,8 @@
 
 ![Fiche du Cinéma Pathé](page_cinema.png)
 
+##Fiche formulaire
+
+![Fiche formulaire](page_formulaire.png)
+
 
