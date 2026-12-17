@@ -40,6 +40,6 @@
 
 ##Fiche formulaire
 
-![Fiche formulaire](page_formulaire.png)
+![Fiche formulaire](formulaire.png)
 
 
